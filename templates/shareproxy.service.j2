@@ -1,0 +1,15 @@
+[Unit]
+Description=FTP to SMB Proxy Service for Legacy Scanners
+After=network.target
+
+[Service]
+Type=simple
+User={{ shareproxy_proxy_user }}
+Group={{ shareproxy_proxy_group }}
+WorkingDirectory={{ shareproxy_proxy_dir }}
+ExecStart={{ shareproxy_proxy_dir }}/venv/bin/python src/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

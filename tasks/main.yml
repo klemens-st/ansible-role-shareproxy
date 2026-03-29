@@ -1,0 +1,67 @@
+---
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - python3
+      - python3-pip
+      - python3-venv
+    state: present
+
+- name: Create project directory
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ shareproxy_proxy_user }}"
+    group: "{{ shareproxy_proxy_group }}"
+    mode: '0755'
+  loop:
+    - "{{ shareproxy_proxy_dir }}"
+    - "{{ shareproxy_ftp_dir }}"
+
+- name: Copy requirements.txt
+  ansible.builtin.copy:
+    src: requirements.txt
+    dest: "{{ shareproxy_proxy_dir }}/requirements.txt"
+    owner: "{{ shareproxy_proxy_user }}"
+    group: "{{ shareproxy_proxy_group }}"
+    mode: '0644'
+
+- name: Create virtual environment and install dependencies
+  ansible.builtin.pip:
+    requirements: "{{ shareproxy_proxy_dir }}/requirements.txt"
+    virtualenv: "{{ shareproxy_proxy_dir }}/venv"
+    virtualenv_command: python3 -m venv
+
+- name: Copy source code
+  ansible.builtin.copy:
+    src: src/
+    dest: "{{ shareproxy_proxy_dir }}/src/"
+    owner: "{{ shareproxy_proxy_user }}"
+    group: "{{ shareproxy_proxy_group }}"
+    mode: '0755'
+  notify: restart shareproxy
+
+- name: Template .env configuration
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ shareproxy_proxy_dir }}/.env"
+    owner: "{{ shareproxy_proxy_user }}"
+    group: "{{ shareproxy_proxy_group }}"
+    mode: '0600'
+  notify: restart shareproxy
+
+- name: Template systemd service file
+  ansible.builtin.template:
+    src: shareproxy.service.j2
+    dest: /etc/systemd/system/shareproxy.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: restart shareproxy
+
+- name: Ensure service is enabled and started
+  ansible.builtin.systemd:
+    name: shareproxy
+    enabled: true
+    state: started
+    daemon_reload: true

@@ -1,0 +1,21 @@
+---
+galaxy_info:
+  author: klemens-st
+  description: Ansible role for FTP to SMB Proxy service
+  role_name: shareproxy
+  license: license (BSD-3-Clause)
+  min_ansible_version: "2.9"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - all
+  galaxy_tags:
+    - ftp
+    - smb
+  categories:
+    - networking
+    - system
+dependencies: []
