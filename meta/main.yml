@@ -15,7 +15,4 @@ galaxy_info:
   galaxy_tags:
     - ftp
     - smb
-  categories:
-    - networking
-    - system
 dependencies: []
