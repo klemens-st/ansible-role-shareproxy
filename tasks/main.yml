@@ -1,4 +1,26 @@
 ---
+- name: Validate target definitions
+  ansible.builtin.assert:
+    that:
+      - shareproxy_targets | length > 0
+      - shareproxy_targets | map(attribute='name') | unique | length == shareproxy_targets | length
+      - shareproxy_targets | map(attribute='ftp_user') | unique | length == shareproxy_targets | length
+    fail_msg: "shareproxy_targets must be non-empty with unique 'name' and 'ftp_user' values."
+    quiet: true
+
+- name: Validate each target
+  ansible.builtin.assert:
+    that:
+      - item.name is defined and item.name is match('^[A-Za-z0-9_-]+$')
+      - item.ftp_user is defined and item.ftp_user | length > 0
+      - item.ftp_pass is defined and item.ftp_pass | length > 0
+      - item.smb_share is defined and item.smb_share | length > 0
+    fail_msg: "Target {{ item.name | default('?') }} needs name ([A-Za-z0-9_-]), ftp_user, ftp_pass and smb_share."
+    quiet: true
+  loop: "{{ shareproxy_targets }}"
+  loop_control:
+    label: "{{ item.name | default('?') }}"
+
 - name: Install required packages
   ansible.builtin.apt:
     name:
@@ -41,14 +63,28 @@
     mode: '0755'
   notify: restart shareproxy
 
-- name: Template .env configuration
+- name: Template configuration
   ansible.builtin.template:
-    src: env.j2
-    dest: "{{ shareproxy_proxy_dir }}/.env"
+    src: config.json.j2
+    dest: "{{ shareproxy_proxy_dir }}/config.json"
     owner: "{{ shareproxy_proxy_user }}"
     group: "{{ shareproxy_proxy_group }}"
     mode: '0600'
+  diff: false
   notify: restart shareproxy
+
+- name: Remove legacy .env configuration
+  ansible.builtin.file:
+    path: "{{ shareproxy_proxy_dir }}/.env"
+    state: absent
+
+- name: Verify SMB targets are reachable
+  ansible.builtin.command:
+    cmd: "{{ shareproxy_proxy_dir }}/venv/bin/python {{ shareproxy_proxy_dir }}/src/main.py --check"
+  become: true
+  become_user: "{{ shareproxy_proxy_user }}"
+  changed_when: false
+  when: shareproxy_validate_smb | bool
 
 - name: Template systemd service file
   ansible.builtin.template:

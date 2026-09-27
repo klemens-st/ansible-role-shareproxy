@@ -9,16 +9,23 @@ shareproxy_proxy_group: "root"
 # FTP Server Config
 shareproxy_ftp_host: "0.0.0.0"
 shareproxy_ftp_port: 2121
-shareproxy_ftp_user: "scanner"
-shareproxy_ftp_pass: "scannerpass"
 shareproxy_ftp_dir: "{{ shareproxy_proxy_dir }}/temp_storage"
 
-# SMB Client Config
+# SMB connection defaults, overridable per target with smb_<key>
 shareproxy_smb_server: "smbhost.local"
 shareproxy_smb_port: 445
-shareproxy_smb_share: "documents"
 shareproxy_smb_user: "smbuser"
 shareproxy_smb_pass: "smbpass"
-shareproxy_smb_remote_dir: "scanned"
 shareproxy_smb_client_name: "ftp-proxy"
 shareproxy_smb_domain: "WORKGROUP"
+
+# Each target is a separate FTP account mapped to its own SMB share
+shareproxy_targets:
+  - name: "documents"
+    ftp_user: "scanner"
+    ftp_pass: "scannerpass"
+    smb_share: "documents"
+    smb_remote_dir: "scanned"
+
+# Verify every target's SMB share is reachable before (re)starting the service
+shareproxy_validate_smb: true

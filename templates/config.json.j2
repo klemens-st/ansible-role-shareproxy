@@ -1,0 +1,16 @@
+{{ {
+  "ftp": {
+    "host": shareproxy_ftp_host,
+    "port": shareproxy_ftp_port,
+    "dir": shareproxy_ftp_dir
+  },
+  "smb": {
+    "server": shareproxy_smb_server,
+    "port": shareproxy_smb_port,
+    "user": shareproxy_smb_user,
+    "pass": shareproxy_smb_pass,
+    "domain": shareproxy_smb_domain,
+    "client_name": shareproxy_smb_client_name
+  },
+  "targets": shareproxy_targets
+} | to_nice_json }}

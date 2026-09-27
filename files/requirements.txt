@@ -1,3 +1,2 @@
 pyftpdlib
 pysmb
-python-dotenv

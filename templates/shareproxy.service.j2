@@ -7,7 +7,7 @@ Type=simple
 User={{ shareproxy_proxy_user }}
 Group={{ shareproxy_proxy_group }}
 WorkingDirectory={{ shareproxy_proxy_dir }}
-ExecStart={{ shareproxy_proxy_dir }}/venv/bin/python src/main.py
+ExecStart={{ shareproxy_proxy_dir }}/venv/bin/python src/main.py --config {{ shareproxy_proxy_dir }}/config.json
 Restart=always
 RestartSec=5
 
