@@ -15,15 +15,6 @@ This project is an **Ansible role** designed to deploy a file transfer proxy for
 - **Service Management:** Runs as a systemd service for reliability and automatic recovery.
 - **Deployment:** Managed via Ansible with Fully Qualified Collection Names (FQCN) for consistency and reliability.
 
-## Project Structure (Ansible Role Root)
-- `defaults/`: Default configuration variables for the role.
-- `files/src/`: The core Python source code for the proxy service.
-- `files/requirements.txt`: Python dependency list for the virtual environment.
-- `handlers/`: Service restart handlers triggered by configuration changes.
-- `meta/`: Role metadata for Ansible Galaxy and platform support info.
-- `tasks/`: Main deployment logic using `ansible.builtin` modules.
-- `templates/`: Jinja2 templates for `.env` and systemd unit files.
-
 ## Core Mandates
 - **Validation:** Always verify SMB connection settings and TrueNAS share permissions before deployment.
 - **Reliability:** The proxy MUST NOT delete local files if the SMB upload fails.
