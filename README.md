@@ -72,14 +72,9 @@ shareproxy_smb_domain: "WORKGROUP"
 The SMB domain or workgroup name, defaulting to **WORKGROUP**.
 
 ```yaml
-shareproxy_targets:
-  - name: "documents"
-    ftp_user: "scanner"
-    ftp_pass: "scannerpass"
-    smb_share: "documents"
-    smb_remote_dir: "scanned"
+shareproxy_targets: []
 ```
-The list of upload targets. Each target is a separate FTP account on the same FTP server; files uploaded with a target's credentials are forwarded to that target's SMB share. Every target requires:
+The list of upload targets. It is empty by default and **must** be defined, otherwise the role fails; see the Example Playbook below. Each target is a separate FTP account on the same FTP server; files uploaded with a target's credentials are forwarded to that target's SMB share. Every target requires:
 - `name`: a unique identifier (letters, digits, `_` and `-` only), also used as the local temp subdirectory name.
 - `ftp_user` / `ftp_pass`: the unique FTP credentials the scanner uses for this destination.
 - `smb_share`: the name of the SMB share to upload to.

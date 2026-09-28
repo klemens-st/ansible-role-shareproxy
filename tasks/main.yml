@@ -5,7 +5,7 @@
       - shareproxy_targets | length > 0
       - shareproxy_targets | map(attribute='name') | unique | length == shareproxy_targets | length
       - shareproxy_targets | map(attribute='ftp_user') | unique | length == shareproxy_targets | length
-    fail_msg: "shareproxy_targets must be non-empty with unique 'name' and 'ftp_user' values."
+    fail_msg: "shareproxy_targets must define at least one target, with unique 'name' and 'ftp_user' values."
     quiet: true
 
 - name: Validate each target

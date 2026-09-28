@@ -20,12 +20,13 @@ shareproxy_smb_client_name: "ftp-proxy"
 shareproxy_smb_domain: "WORKGROUP"
 
 # Each target is a separate FTP account mapped to its own SMB share
-shareproxy_targets:
-  - name: "documents"
-    ftp_user: "scanner"
-    ftp_pass: "scannerpass"
-    smb_share: "documents"
-    smb_remote_dir: "scanned"
+shareproxy_targets: []
+# shareproxy_targets:
+#   - name: "documents"
+#     ftp_user: "scanner"
+#     ftp_pass: "scannerpass"
+#     smb_share: "documents"
+#     smb_remote_dir: "scanned"
 
 # Verify every target's SMB share is reachable before (re)starting the service
 shareproxy_validate_smb: true
