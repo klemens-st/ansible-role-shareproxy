@@ -123,4 +123,4 @@ BSD
 
 ## Author Information
 
-This role was created in 2026 by [Klemens Starybrat](https://github.com/klemens-st)
+This role was created in 2026 by [Klemens Starybrat](https://github.com/klemens-starybrat)

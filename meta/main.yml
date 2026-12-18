@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  author: klemens-st
+  author: klemens-starybrat
   description: Ansible role for FTP to SMB Proxy service
   role_name: shareproxy
   license: license (BSD-3-Clause)
